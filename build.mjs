@@ -1,7 +1,13 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const at = name => fileURLToPath(new URL(name, import.meta.url));
+// Give the deployed stylesheet a new URL whenever its contents change.
+const style = fs.readFileSync(at('style.css'));
+const styleVersion = createHash('sha256').update(style).digest('hex').slice(0, 12);
+const stylePath = `style.${styleVersion}.css`;
+fs.writeFileSync(at(stylePath), style);
 const projects = JSON.parse(fs.readFileSync(at('project-data.json'), 'utf8'));
 const [pdm, ...others] = projects;
 const esc = value => String(value).replace(/[&<>"']/g, c => ({
@@ -19,7 +25,7 @@ const meta = (title, description, id, type = 'website') => `<!doctype html>
 <meta property="og:type" content="${type}">
 <meta property="og:image" content="${site}assets/${id}/board.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="${stylePath}">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>`;
 
@@ -102,9 +108,17 @@ function viewer(p) {
   const full = p.id === 'pdm';
   return `<section class="interactive-study" id="interactive">
 ${sectionTitle('Explore the PCB', full ? '3D · Copper layers · Schematics' : '3D · Copper layers')}
-<p>Rotate the board in 3D or switch to PCB to inspect the layout.${full ? ' Switch to SCH to browse all seven circuit sheets.' : ''}</p>
+<p>Scroll to zoom and drag to rotate the 3D model, or switch to PCB to inspect the layout.${full ? ' Switch to SCH to browse all seven circuit sheets.' : ''}</p>
+<div class="viewer-shell" data-viewer-shell> 
+  <div class="viewer-toolbar">
+    <span class="label">Altium 365 viewer</span>
+    <button class="button button-quiet viewer-expand" type="button" data-viewer-expand hidden>Full screen</button>
+    <span class="viewer-status small" data-viewer-status role="status"></span>
+  </div>
 <div class="altium-ecad-viewer" data-project-src="${site}${p.id}-viewer.zip" data-active-view="3d" data-enabled-views="${full ? 'sch,pcb,3d' : 'pcb,3d'}" data-src-type="Design" data-hide-project-src data-project-outputs="none"><a href="https://www.altium365.com/viewer/">PCB File Viewer by Altium</a></div>
-<p class="small">Altium 365 viewer. The original board render is also available above.</p>
+</div>
+<p class="small">The original board render is also available above.</p>
+<script defer src="viewer.js"></script>
 <script defer src="https://viewer.altium.com/client/static/js/embed.js"></script>
 </section>`;
 }
