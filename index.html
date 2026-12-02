@@ -1,2 +1,127 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="PCB design projects by Julio Maculan for EESC-USP Tupã Formula SAE."><meta property="og:title" content="PCB projects · Julio Maculan"><meta property="og:description" content="PCB design projects by Julio Maculan for EESC-USP Tupã Formula SAE."><meta property="og:type" content="website"><meta property="og:image" content="https://juliomacmac.github.io/assets/pdm/board.jpg"><meta name="twitter:card" content="summary_large_image"><title>PCB projects · Julio Maculan</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="identity" href="index.html">Julio Maculan<span>PCB design</span></a><nav aria-label="Main"><a href="index.html">Projects</a><a href="pdm.html#topology">PDM overview</a><a href="https://github.com/juliomacmac">GitHub</a></nav></header><main id="main"><section class="home-heading"><div><p class="eyebrow">EESC-USP TUPÃ · FORMULA SAE</p><h1>PCB design & vehicle electronics</h1></div><p>Selected boards I’ve designed, reviewed, and developed with the team.</p></section><section class="featured-project" aria-labelledby="featured-title"><div class="featured-copy"><p class="eyebrow">FEATURED PROJECT · T11</p><h2 id="featured-title">Power Distribution<br>Module</h2><p>A four-layer board for electronic power distribution, measurement, and CAN communication in the Formula SAE vehicle.</p><ul class="feature-facts"><li>4-layer PCB</li><li>STM32G4</li><li>Manufactured & tested</li></ul><a class="primary-link" href="pdm.html">View the PDM project <span aria-hidden="true">→</span></a><a class="secondary-link" href="pdm.html#topology">System overview</a></div><a class="featured-image" href="pdm.html" aria-label="View PDM project"><img src="assets/pdm/board.jpg" alt="Top-down 3D view of the entire four-layer PDM PCB and main connector"><span>Altium 3D model</span></a></section><section class="other-projects"><div class="section-title"><h2>Other boards</h2><span>Display, safety & vehicle interfaces</span></div><div class="gallery"><article class="project-card"><a class="board-link" href="display.html" aria-label="View ShieldESP display"><img src="assets/display/board.jpg" alt="ShieldESP display PCB, 3D model" loading="lazy"></a><div class="card-heading"><h2><a href="display.html">ShieldESP display</a></h2><span>ShieldEsp</span></div><p>An ESP32-based board for the vehicle display.</p><div class="card-bottom"><span>Hardware development and display interface</span><a href="display.html">Project details →</a></div></article><article class="project-card"><a class="board-link" href="bspd.html" aria-label="View BSPD"><img src="assets/bspd/board.jpg" alt="BSPD PCB, 3D model" loading="lazy"></a><div class="card-heading"><h2><a href="bspd.html">BSPD</a></h2><span>TX</span></div><p>Hardware logic for brake and power plausibility checks.</p><div class="card-bottom"><span>Schematic and PCB design</span><a href="bspd.html">Project details →</a></div></article><article class="project-card"><a class="board-link" href="bss.html" aria-label="View BSS"><img src="assets/bss/board.jpg" alt="BSS PCB, 3D model" loading="lazy"></a><div class="card-heading"><h2><a href="bss.html">BSS</a></h2><span>TX</span></div><p>BMS and insulation-monitor signals connected to the shutdown circuit.</p><div class="card-bottom"><span>Design review and redesign</span><a href="bss.html">Project details →</a></div></article><article class="project-card"><a class="board-link" href="precharge.html" aria-label="View Precharge"><img src="assets/precharge/board.jpg" alt="Precharge PCB, 3D model" loading="lazy"></a><div class="card-heading"><h2><a href="precharge.html">Precharge</a></h2><span>TX · PreCarga</span></div><p>Voltage comparison and relay sequencing for precharge.</p><div class="card-bottom"><span>Design review and redesign</span><a href="precharge.html">Project details →</a></div></article><article class="project-card"><a class="board-link" href="hv.html" aria-label="View HV interface board"><img src="assets/hv/board.jpg" alt="HV interface board PCB, 3D model" loading="lazy"></a><div class="card-heading"><h2><a href="hv.html">HV interface board</a></h2><span>T09 · HV2</span></div><p>Vehicle interfaces for high-voltage signals and discharge circuitry.</p><div class="card-bottom"><span>Design review and redesign</span><a href="hv.html">Project details →</a></div></article><article class="project-card"><a class="board-link" href="ssi.html" aria-label="View SSI indicator"><img src="assets/ssi/board.jpg" alt="SSI indicator PCB, 3D model" loading="lazy"></a><div class="card-heading"><h2><a href="ssi.html">SSI indicator</a></h2><span>TX · 24 V Rev2</span></div><p>A red and green LED indicator board with BMS and IMD inputs.</p><div class="card-bottom"><span>Hardware development contribution</span><a href="ssi.html">Project details →</a></div></article></div></section><section class="documents-link"><div><p class="eyebrow">PDM SYSTEM OVERVIEW</p><h2>General topology</h2><p>The main functional blocks of the four-layer Power Distribution Module.</p></div><a href="pdm.html#topology">See the system overview →</a></section></main><footer><span>Julio Maculan</span><span>EESC-USP Tupã · Formula SAE</span></footer></body></html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCB design portfolio · Julio Maculan</title>
+<meta name="description" content="PCB design and vehicle electronics projects by Julio Maculan for EESC-USP Tupã Formula SAE.">
+<meta property="og:title" content="PCB design portfolio · Julio Maculan">
+<meta property="og:description" content="PCB design and vehicle electronics projects by Julio Maculan for EESC-USP Tupã Formula SAE.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://juliomacmac.github.io/assets/pdm/board.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header frame">
+  <a class="identity" href="index.html"><span class="monogram" aria-hidden="true">JM</span><span>Julio Maculan<small>Hardware &amp; PCB design</small></span></a>
+  <nav aria-label="Main"><a aria-current="page" href="index.html#work">Projects</a><a href="pdm.html#topology">PDM overview</a><a href="https://github.com/juliomacmac">GitHub <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+</header>
+<main id="main" class="frame">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="label team-label">EESC-USP Tupã · Formula SAE</p>
+    <h1 id="hero-title">PCB design for<br> Formula SAE<span>.</span></h1>
+    <p class="lede">I’m an electrical engineering student at USP and Télécom Paris. These are boards I worked on with Tupã Formula SAE, from the power distribution module to the display and shutdown circuits.</p>
+    <div class="actions">
+      <a class="button button-main" href="pdm.html">Explore the PDM <span aria-hidden="true">→</span></a>
+      <a class="button button-quiet" href="#work">Browse more boards <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <a class="hero-board" href="pdm.html" aria-label="View the Power Distribution Module case study">
+    <div class="hero-plate">
+      <span class="plate-id" aria-hidden="true">01 / T11</span>
+      <img src="assets/pdm/board.jpg" alt="Top view of the four-layer PDM and its main connector" width="570" height="520" fetchpriority="high">
+    </div>
+    <div class="hero-caption"><div><p class="label">Featured project</p><p class="feature-name">Power Distribution Module</p></div><span class="feature-arrow" aria-hidden="true"><svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  </a>
+</section>
+<section class="feature-strip" aria-label="PDM highlights">
+  <div><span class="label">01 / Hardware</span><strong>4-layer PCB</strong></div>
+  <div><span class="label">02 / Control</span><strong>STM32G4 · CAN</strong></div>
+  <div><span class="label">03 / Build</span><strong>Built and tested</strong></div>
+  <a href="pdm.html#schematics"><span><span class="label">04 / Design files</span><strong>7 schematic sheets</strong></span><span aria-hidden="true">→</span></a>
+</section>
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="work-heading"><div><p class="label">Project archive</p><h2 id="work-title">More boards</h2></div><p>Display, safety and vehicle interfaces.</p></div>
+  <div class="gallery">
+  <article class="project-card">
+    <a class="card-image board-stage" href="display.html" aria-label="View ShieldESP display">
+      <img src="assets/display/board.jpg" alt="Altium 3D render of the ShieldESP display PCB" loading="lazy" decoding="async">
+      <span class="plate-id" aria-hidden="true">02</span>
+    </a>
+    <div class="card-copy">
+      <p class="label">ShieldEsp</p>
+      <h3><a href="display.html">ShieldESP display <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+      <p>An ESP32-based board for the vehicle display.</p>
+      <p class="card-role">Hardware development and display interface</p>
+    </div>
+  </article>
+  <article class="project-card">
+    <a class="card-image board-stage" href="bspd.html" aria-label="View BSPD">
+      <img src="assets/bspd/board.jpg" alt="Altium 3D render of the BSPD PCB" loading="lazy" decoding="async">
+      <span class="plate-id" aria-hidden="true">03</span>
+    </a>
+    <div class="card-copy">
+      <p class="label">TX</p>
+      <h3><a href="bspd.html">BSPD <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+      <p>Hardware logic for brake and power plausibility checks.</p>
+      <p class="card-role">Schematic and PCB design</p>
+    </div>
+  </article>
+  <article class="project-card">
+    <a class="card-image board-stage" href="bss.html" aria-label="View BSS">
+      <img src="assets/bss/board.jpg" alt="Altium 3D render of the BSS PCB" loading="lazy" decoding="async">
+      <span class="plate-id" aria-hidden="true">04</span>
+    </a>
+    <div class="card-copy">
+      <p class="label">TX</p>
+      <h3><a href="bss.html">BSS <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+      <p>BMS and insulation-monitor signals connected to the shutdown circuit.</p>
+      <p class="card-role">Design review and redesign</p>
+    </div>
+  </article>
+  <article class="project-card">
+    <a class="card-image board-stage" href="precharge.html" aria-label="View Precharge">
+      <img src="assets/precharge/board.jpg" alt="Altium 3D render of the Precharge PCB" loading="lazy" decoding="async">
+      <span class="plate-id" aria-hidden="true">05</span>
+    </a>
+    <div class="card-copy">
+      <p class="label">TX · PreCarga</p>
+      <h3><a href="precharge.html">Precharge <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+      <p>Voltage comparison and relay sequencing for precharge.</p>
+      <p class="card-role">Design review and redesign</p>
+    </div>
+  </article>
+  <article class="project-card">
+    <a class="card-image board-stage" href="hv.html" aria-label="View HV interface board">
+      <img src="assets/hv/board.jpg" alt="Altium 3D render of the HV interface board PCB" loading="lazy" decoding="async">
+      <span class="plate-id" aria-hidden="true">06</span>
+    </a>
+    <div class="card-copy">
+      <p class="label">T09 · HV2</p>
+      <h3><a href="hv.html">HV interface board <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+      <p>Vehicle interfaces for high-voltage signals and discharge circuitry.</p>
+      <p class="card-role">Design review and redesign</p>
+    </div>
+  </article>
+  <article class="project-card">
+    <a class="card-image board-stage" href="ssi.html" aria-label="View SSI indicator">
+      <img src="assets/ssi/board.jpg" alt="Altium 3D render of the SSI indicator PCB" loading="lazy" decoding="async">
+      <span class="plate-id" aria-hidden="true">07</span>
+    </a>
+    <div class="card-copy">
+      <p class="label">TX · 24 V Rev2</p>
+      <h3><a href="ssi.html">SSI indicator <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+      <p>A red and green LED indicator board with BMS and IMD inputs.</p>
+      <p class="card-role">Hardware development contribution</p>
+    </div>
+  </article>
+  </div>
+</section>
+<section class="system-callout" aria-labelledby="system-title">
+  <div><p class="label">Inside the PDM</p><h2 id="system-title">PDM system overview</h2><p>Block diagram, PCB layout, and seven schematic sheets.</p></div>
+  <a class="button button-main" href="pdm.html#topology">View system overview <span aria-hidden="true">→</span></a>
+</section>
+</main><footer class="site-footer frame">
+  <div><strong>Julio Maculan</strong><br><span>PCB design · EESC-USP Tupã Formula SAE</span></div>
+  <a href="https://github.com/juliomacmac">GitHub <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</footer></body></html>
