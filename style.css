@@ -110,7 +110,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .interactive-study > p, .sheet-group > p { margin: 10px 0 16px; color: var(--muted); }
 .interactive-study > p:last-of-type { margin-bottom: 0; }
 .interactive-study {
-  width: min(calc(100vw - 54px), 1540px);
+  width: min(calc(100vw - 24px), 1840px);
+  padding: clamp(6px, 1vw, 16px);
   position: relative; left: 50%; transform: translateX(-50%);
 }
 .viewer-shell { background: white; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
@@ -118,15 +119,18 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .viewer-expand { min-height: 36px; margin-left: auto; padding: .3rem .7rem; background: var(--paper); cursor: pointer; }
 .viewer-expand[hidden] { display: none; }
 .viewer-status:empty { display: none; }
-.altium-ecad-viewer { height: clamp(680px, 85vh, 930px); background: white; overflow: hidden; }
+/* Altium sets inline height, max-width and max-height when it creates the iframe. */
+.viewer-shell > .altium-ecad-viewer {
+  height: clamp(560px, 92svh, 1150px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  background: white;
+  overflow: hidden;
+}
 .altium-ecad-viewer iframe { display: block; width: 100% !important; height: 100% !important; border: 0; }
 .viewer-shell:fullscreen { display: flex; flex-direction: column; width: 100%; height: 100%; border: 0; border-radius: 0; }
 .viewer-shell:fullscreen .viewer-toolbar { flex: none; }
-.viewer-shell:fullscreen .altium-ecad-viewer { flex: 1 1 auto; height: auto; min-height: 0; }
-@media (max-width: 730px) {
-  .interactive-study { width: calc(100vw - 24px); padding: 12px; }
-  .altium-ecad-viewer { height: clamp(530px, 78vh, 720px); }
-}
+.viewer-shell:fullscreen .altium-ecad-viewer { flex: 1 1 auto; height: auto !important; min-height: 0; }
 .diagram { display: block; background: white; border: 1px solid var(--line); }
 .diagram img { width: 100%; max-height: 740px; object-fit: contain; }
 .sheet { border-top: 1px solid var(--line); }
