@@ -89,33 +89,82 @@ ${cards}
 </section>
 </main>${footer}`;
 
-const sheetData = [
-  ['top-level','System overview'], ['power-supply','Power supply'], ['mcu','Microcontroller'],
-  ['high-side-switches','High-side switches'], ['can-leds','CAN and LEDs'],
-  ['measurement','Measurement'], ['connectors','Connectors'],
-];
+const sheetData = {
+  pdm: [
+    ['top-level', 'System overview'],
+    ['power-supply', 'Power supply'],
+    ['mcu', 'Microcontroller'],
+    ['high-side-switches', 'High-side switches'],
+    ['can-leds', 'CAN and LEDs'],
+    ['measurement', 'Measurement'],
+    ['connectors', 'Connectors'],
+  ],
+  display: [
+    ['controller', 'ESP32 controller'],
+    ['power-supply', 'Power supply'],
+    ['connectors', 'Connectors'],
+  ],
+  bspd: [
+    ['schematic', 'BSPD circuit'],
+    ['connectors', 'Connectors'],
+    ['protection', 'Protection circuit'],
+  ],
+  bss: [
+    ['bms', 'BMS circuit'],
+    ['imd', 'IMD circuit'],
+    ['reset-switch', 'Reset switch'],
+    ['connectors', 'Connectors'],
+  ],
+  precharge: [
+    ['schematic', 'Precharge circuit'],
+    ['connectors', 'Connectors'],
+    ['pc-shut', 'PCSHUT'],
+  ],
+  hv: [
+    ['connectors', 'Connectors'],
+    ['discharge', 'Discharge circuit'],
+    ['tslc', 'TSLC'],
+    ['ir-converter', 'IR converter'],
+  ],
+  ssi: [
+    ['schematic', 'SSI indicator circuit'],
+  ],
+};
 const sectionTitle = (title, label) => `<div class="section-title"><h2>${title}</h2><span class="label">${label}</span></div>`;
-const diagram = (file, title, lazy = true) => `<a class="diagram" href="assets/pdm/${file}.svg" target="_blank" rel="noopener"><img src="assets/pdm/${file}.svg" alt="${title}"${lazy ? ' loading="lazy"' : ''}></a>`;
+const diagram = (path, title) => `<a class="diagram" href="${path}" target="_blank" rel="noopener"><img src="${path}" alt="${esc(title)}" loading="lazy"></a>`;
 const topology = `<section class="sheet-group" id="topology">${sectionTitle('PDM system overview','General topology')}
 <p>How the main functional blocks connect. Select the drawing to open it full size.</p>
-${diagram('top-level','PDM topology: power supply, controller, high-side switches, current measurement and CAN interfaces')}
+${diagram('assets/pdm/top-level.svg','PDM topology: power supply, controller, high-side switches, current measurement and CAN interfaces')}
 </section>`;
-const sheets = `<section class="sheet-group" id="schematics">${sectionTitle('PDM schematics','7 sheets')}<p>Open a sheet below to inspect the design.</p>
-${sheetData.map(([file,title]) => `<details class="sheet"><summary>${title}<span>View sheet</span></summary><div class="sheet-body">${diagram(file,'PDM: '+title+' schematic')}<p><a href="assets/pdm/${file}.svg" target="_blank" rel="noopener">Open full-size drawing ${arrow}</a></p></div></details>`).join('\n')}
+function schematics(p) {
+  const drawings = sheetData[p.id].map(([file, title]) => {
+    const path = `assets/${p.id}/${file}.svg`;
+    return `<details class="sheet"><summary>${esc(title)}<span>View sheet</span></summary>
+  <div class="sheet-body">${diagram(path, p.short + " schematic, " + title)}
+  <p><a href="${path}" target="_blank" rel="noopener">Open full-size drawing ${arrow}</a></p></div>
+</details>`;
+  }).join('\n');
+  const exportCount = sheetData[p.id].length;
+  const caption = exportCount === 1 ? '1 drawing' : exportCount + ' drawings';
+  return `<section class="sheet-group" id="schematics">
+${sectionTitle(esc(p.short) + ' schematics', caption)}
+<p>Open a sheet below to inspect the design.${p.id === "ssi" ? ' The Acionamento sheet is in the <a href="#interactive">Altium viewer</a>.' : ""}</p>
+${drawings}
 </section>`;
+}
 
 function viewer(p) {
-  const full = p.id === 'pdm';
+  const archive = p.id === 'pdm' ? 'pdm-viewer.zip' : p.id + '-schematics-viewer.zip';
   return `<section class="interactive-study" id="interactive">
-${sectionTitle('Explore the PCB', full ? '3D · Copper layers · Schematics' : '3D · Copper layers')}
-<p>Drag to rotate the board in 3D. Switch to PCB to inspect the copper layers.${full ? ' Open SCH for the seven schematic sheets.' : ''}</p>
+${sectionTitle('Explore the PCB', '3D · Copper layers · Schematics')}
+<p>Drag to rotate the board in 3D. Switch to PCB to inspect the copper layers. Open SCH to browse the schematic sheets.</p>
 <div class="viewer-shell" data-viewer-shell>
   <div class="viewer-toolbar">
     <span class="label">Altium 365 viewer</span>
     <button class="button button-quiet viewer-expand" type="button" data-viewer-expand hidden>Full screen</button>
     <span class="viewer-status small" data-viewer-status role="status"></span>
   </div>
-<div class="altium-ecad-viewer" data-project-src="${site}${p.id}-viewer.zip" data-active-view="3d" data-enabled-views="${full ? 'sch,pcb,3d' : 'pcb,3d'}" data-src-type="Design" use-border="false" data-hide-project-src data-project-outputs="none"><a href="https://www.altium365.com/viewer/">PCB File Viewer by Altium</a></div>
+<div class="altium-ecad-viewer" data-project-src="${site}${archive}" data-active-view="3d" data-enabled-views="sch,pcb,3d" data-src-type="Design" use-border="false" data-hide-project-src data-project-outputs="none"><a href="https://www.altium365.com/viewer/">PCB File Viewer by Altium</a></div>
 </div>
 <script defer src="viewer.js"></script>
 <script defer src="https://viewer.altium.com/client/static/js/embed.js"></script>
@@ -129,14 +178,15 @@ ${header(false)}
 <main id="main" class="frame project-page">
 <a class="back" href="index.html#work"><span aria-hidden="true">←</span> All projects</a>
 <div class="project-title"><p class="label">EESC-USP Tupã · ${esc(p.revision)}</p><h1>${esc(p.name)}</h1><p class="lede">${esc(p.summary)}</p>
-<div class="actions"><a class="button button-main" href="#interactive">Explore the PCB <span aria-hidden="true">↓</span></a>${full ? '<a class="button button-quiet" href="#schematics">View schematics <span aria-hidden="true">↓</span></a>' : ''}</div></div>
+<div class="actions"><a class="button button-main" href="#interactive">Explore the PCB <span aria-hidden="true">↓</span></a><a class="button button-quiet" href="#schematics">View schematics <span aria-hidden="true">↓</span></a></div></div>
 <div class="project-main">
   <figure class="board-figure"><a class="board-stage" href="assets/${p.id}/board.jpg" target="_blank" rel="noopener"><img src="assets/${p.id}/board.jpg" alt="Complete ${esc(p.name)} PCB, Altium 3D model"></a><figcaption>Altium 3D model · ${esc(p.revision)}</figcaption></figure>
   <div class="project-info"><h2>My contribution</h2><p class="project-role">${esc(p.role)}</p><p>${esc(p.contribution)}</p><h2>Design</h2><p>${esc(p.description)}</p>${p.note ? `<p class="small">${esc(p.note)}</p>` : ''}</div>
 </div>
 <section class="facts-section"><h2>Board details</h2><dl>${p.facts.map(([label,value]) => `<div><dt class="label">${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl></section>
 ${viewer(p)}
-${full ? topology+sheets : ''}
+${full ? topology + '\n' : ''}
+${schematics(p)}
 <nav class="project-nav" aria-label="Browse projects">
   <a class="button button-quiet" href="index.html#work"><span aria-hidden="true">←</span> Project gallery</a>
 ${next ? `<a class="project-next" href="${next.id}.html"><span><span class="label">Next project</span><strong>${esc(next.name)}</strong></span><span aria-hidden="true">→</span></a>` : ''}
